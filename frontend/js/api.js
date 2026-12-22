@@ -343,7 +343,10 @@ const Api = {
       Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== '')
     );
     const qs = new URLSearchParams(queryParams).toString();
-    const res = await this.get(`/api/admin/statistics/revenue${qs ? '?' + qs : ''}`);
+    const res = await this.request(`/api/admin/statistics/revenue${qs ? '?' + qs : ''}`, {
+      method: 'GET',
+      cache: 'no-store'
+    });
     return res.data;
   },
 
@@ -351,6 +354,7 @@ const Api = {
     const queryParams = Object.fromEntries(
       Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== '')
     );
+    queryParams._t = String(Date.now());
     const qs = new URLSearchParams(queryParams).toString();
     const endpoint = `/api/admin/statistics/revenue/export${qs ? '?' + qs : ''}`;
     const headers = {};
@@ -366,6 +370,7 @@ const Api = {
         response = await fetch(`${API_BASES[index]}${endpoint}`, {
           method: 'GET',
           credentials: 'include',
+          cache: 'no-store',
           headers
         });
         const responseType = response.headers.get('content-type') || '';

@@ -8,6 +8,7 @@ const ReportsController = {
   stackedChart: null,
   pieChart: null,
   statsRequestSeq: 0,
+  lastAutoRefreshAt: 0,
   currentFilters: {
     type: 'month',
     from: '',
@@ -441,10 +442,16 @@ const ReportsController = {
     buttons.forEach(btn => {
       btn.disabled = true;
       btn.dataset.origHtml = btn.dataset.origHtml || btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Đang xuất Excel...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Đang cập nhật & xuất Excel...';
     });
 
     try {
+      this.currentFilters = { ...filters };
+      await Promise.all([
+        this.loadRevenueStatistics(),
+        this.renderReports()
+      ]);
+
       const { blob, filename } = await window.Api.downloadRevenueExcel(filters);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -454,7 +461,7 @@ const ReportsController = {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      App.showToast('Xuất file Excel thành công!', 'success');
+      App.showToast(`Đã cập nhật số liệu & xuất Excel: ${filename}`, 'success');
     } catch (err) {
       console.error('exportRevenueExcel error:', err);
       App.showToast(err.message || 'Không thể xuất file Excel.', 'error');
@@ -629,6 +636,15 @@ const ReportsController = {
     if (exportCsvBtn) {
       exportCsvBtn.addEventListener('click', () => this.exportCSV());
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      const now = Date.now();
+      if (now - this.lastAutoRefreshAt < 1500) return;
+      this.lastAutoRefreshAt = now;
+      this.loadRevenueStatistics();
+      this.renderReports();
+    });
   },
 
   exportCSV() {

@@ -26,6 +26,19 @@ function formatDateVN(date) {
   return `${pad2(date.getUTCDate())}/${pad2(date.getUTCMonth() + 1)}/${date.getUTCFullYear()}`;
 }
 
+function formatExportTimestamp(date = new Date()) {
+  const y = date.getFullYear();
+  const m = pad2(date.getMonth() + 1);
+  const d = pad2(date.getDate());
+  const hh = pad2(date.getHours());
+  const mm = pad2(date.getMinutes());
+  const ss = pad2(date.getSeconds());
+  return {
+    display: `${d}/${m}/${y} ${hh}:${mm}:${ss}`,
+    fileStamp: `${y}${m}${d}-${hh}${mm}${ss}`
+  };
+}
+
 /**
  * Kiểm tra chặt chuỗi ngày YYYY-MM-DD (từ chối ngày không tồn tại như 2026-02-30).
  */
@@ -328,6 +341,8 @@ async function getRevenueStatistics(req, res, next) {
     }
 
     const data = await computeRevenueStatistics(parsed);
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
     res.json({ success: true, data });
   } catch (error) {
     next(error);
@@ -346,9 +361,11 @@ async function exportRevenueExcel(req, res, next) {
     }
 
     const stats = await computeRevenueStatistics(parsed);
+    const exportedAt = new Date();
+    const { display: exportedAtText, fileStamp } = formatExportTimestamp(exportedAt);
     const workbook = new ExcelJS.Workbook();
     workbook.creator = 'TechGear Admin';
-    workbook.created = new Date();
+    workbook.created = exportedAt;
 
     const sheet = workbook.addWorksheet('Thống kê doanh thu', {
       views: [{ state: 'frozen', ySplit: 7 }]
@@ -366,7 +383,7 @@ async function exportRevenueExcel(req, res, next) {
     // Thông tin bộ lọc
     sheet.mergeCells('A2:H2');
     const infoCell = sheet.getCell('A2');
-    infoCell.value = `Kỳ thống kê: ${stats.filters.typeLabel}   |   Từ ngày: ${stats.filters.from}   đến ngày: ${stats.filters.to}`;
+    infoCell.value = `Kỳ thống kê: ${stats.filters.typeLabel}   |   Từ ngày: ${stats.filters.from}   đến ngày: ${stats.filters.to}   |   Xuất lúc: ${exportedAtText}`;
     infoCell.font = { name: 'Arial', size: 11, italic: true, color: { argb: 'FF334155' } };
     infoCell.alignment = { vertical: 'middle', horizontal: 'center' };
     sheet.getRow(2).height = 22;
@@ -383,10 +400,12 @@ async function exportRevenueExcel(req, res, next) {
       '',
       ''
     ]);
+    sumHeaderRow.height = 30;
     sumHeaderRow.font = { name: 'Arial', size: 10, bold: true, color: { argb: 'FF1E293B' } };
     sumHeaderRow.eachCell((cell, col) => {
       if (col <= 6) {
         cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF6FF' } };
+        cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
         cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
       }
     });
@@ -401,12 +420,17 @@ async function exportRevenueExcel(req, res, next) {
       '',
       ''
     ]);
+    sumValRow.height = 24;
     sumValRow.font = { name: 'Arial', size: 11, bold: true, color: { argb: 'FF0F172A' } };
     sumValRow.getCell(2).numFmt = '#,##0" ₫"';
     sumValRow.getCell(3).numFmt = '#,##0" ₫"';
     sumValRow.getCell(5).numFmt = '#,##0" ₫"';
     sumValRow.eachCell((cell, col) => {
       if (col <= 6) {
+        cell.alignment = {
+          vertical: 'middle',
+          horizontal: [1, 4, 6].includes(col) ? 'center' : 'right'
+        };
         cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
       }
     });
@@ -485,17 +509,19 @@ async function exportRevenueExcel(req, res, next) {
     });
 
     sheet.columns = [
-      { width: 20 },
+      { width: 22 },
       { width: 26 },
-      { width: 15 },
+      { width: 24 },
+      { width: 22 },
+      { width: 24 },
       { width: 22 },
       { width: 22 },
-      { width: 16 },
-      { width: 22 },
-      { width: 18 }
+      { width: 20 }
     ];
 
-    const fileName = `bao-cao-doanh-thu-${stats.filters.type}-${stats.filters.from}-den-${stats.filters.to}.xlsx`;
+    const fileName = `bao-cao-doanh-thu-${stats.filters.type}-${stats.filters.from}-den-${stats.filters.to}-${fileStamp}.xlsx`;
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
 
