@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/techgear-icon.svg">
+  <title>Đăng nhập - TechGear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="ta-body">
+
+  <main class="ta-page">
+    <section class="ta-card ta-card--split" aria-label="Đăng nhập tài khoản TechGear">
+      <!-- Cột trái: Thương hiệu TechGear -->
+      <aside class="ta-brand">
+        <div>
+          <a href="index.html" class="ta-brand-logo" aria-label="TechGear - Trang chủ">
+            <img src="assets/techgear-logo-dark.svg" alt="TechGear — Gear Up. Level Up.">
+          </a>
+        </div>
+
+        <div>
+          <h1 class="ta-brand-title">Chào mừng trở lại TechGear</h1>
+          <p class="ta-brand-desc">
+            Đăng nhập để quản lý đơn hàng, theo dõi bảo hành và thanh toán nhanh chóng qua cổng VNPAY.
+          </p>
+
+          <ul class="ta-brand-list">
+            <li>
+              <span class="ta-brand-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span>Linh kiện &amp; thiết bị công nghệ chính hãng 100%</span>
+            </li>
+            <li>
+              <span class="ta-brand-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </span>
+              <span>Theo dõi trạng thái đơn hàng theo thời gian thực</span>
+            </li>
+            <li>
+              <span class="ta-brand-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span>Thanh toán VNPAY &amp; bảo mật phiên đăng nhập</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ta-brand-foot">
+          © TechGear Hardware Store
+        </div>
+      </aside>
+
+      <!-- Cột phải: Form đăng nhập -->
+      <div class="ta-panel">
+        <div class="ta-panel-top">
+          <a href="index.html" class="ta-logo-mobile" aria-label="TechGear - Trang chủ">
+            <img src="assets/techgear-logo.svg" alt="TechGear">
+          </a>
+          <a href="index.html" class="ta-back">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Trang chủ
+          </a>
+        </div>
+
+        <header class="ta-header">
+          <h2 class="ta-title">Đăng nhập</h2>
+          <p class="ta-subtitle">Nhập email hoặc tên đăng nhập và mật khẩu của bạn để tiếp tục.</p>
+        </header>
+
+        <div id="login-alert" class="ta-alert" role="alert" aria-live="polite" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="ta-field">
+            <label class="ta-label" for="login-identifier">
+              Email hoặc Tên đăng nhập <span class="ta-required">*</span>
+            </label>
+            <div class="ta-input-wrap">
+              <span class="ta-input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input
+                type="text"
+                id="login-identifier"
+                name="identifier"
+                class="ta-input"
+                autocomplete="username"
+                placeholder="Nhập email hoặc tên đăng nhập"
+                aria-describedby="login-identifier-error"
+                required
+              >
+            </div>
+            <p id="login-identifier-error" class="ta-field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="ta-field">
+            <div class="ta-label-row">
+              <label class="ta-label" for="login-password">
+                Mật khẩu <span class="ta-required">*</span>
+              </label>
+              <a href="forgot-password.html" id="link-forgot-password" class="ta-link">Quên mật khẩu?</a>
+            </div>
+            <div class="ta-input-wrap">
+              <span class="ta-input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="ta-input ta-input--password"
+                autocomplete="current-password"
+                placeholder="Nhập mật khẩu của bạn"
+                data-capslock-target="login-capslock-hint"
+                aria-describedby="login-password-error"
+                required
+              >
+              <button
+                type="button"
+                class="ta-eye"
+                data-toggle-password="login-password"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+              ></button>
+            </div>
+            <p id="login-password-error" class="ta-field-error" role="alert" hidden></p>
+            <div id="login-capslock-hint" class="ta-capslock" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 12h5v7h6v-7h5L12 3z"/></svg>
+              Caps Lock đang bật
+            </div>
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="ta-btn ta-btn--primary">
+            <span class="ta-spinner" aria-hidden="true"></span>
+            <span class="auth-btn-text">Đăng nhập</span>
+            <svg class="ta-btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="ta-footer">
+          Chưa có tài khoản TechGear?
+          <a href="register.html" class="ta-link">Đăng ký ngay</a>
+        </div>
+
+        <div class="ta-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Kết nối an toàn · Bảo vệ bởi HttpOnly Cookie</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/auth-ui.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function initLoginPage() {
+      const form = document.getElementById('login-form');
+      const identifierInput = document.getElementById('login-identifier');
+      const passwordInput = document.getElementById('login-password');
+      const submitBtn = document.getElementById('btn-login-submit');
+      const alertEl = document.getElementById('login-alert');
+
+      // Tự xóa trạng thái lỗi khi người dùng nhập lại
+      window.AuthUI.bindAutoClear(form, alertEl);
+
+      // Hiển thị thông báo nếu vừa đặt lại mật khẩu thành công
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('reset') === 'success') {
+        window.AuthUI.showFormAlert(
+          alertEl,
+          'Đặt lại mật khẩu thành công! Vui lòng đăng nhập bằng mật khẩu mới.',
+          'success'
+        );
+      }
+
+      // Nếu đã đăng nhập sẵn bằng tài khoản Admin thì chuyển thẳng vào trang Admin
+      if (window.auth && typeof window.auth.init === 'function') {
+        window.auth.init().then((existingUser) => {
+          if (existingUser && existingUser.role === 'admin') {
+            try { sessionStorage.removeItem('webbanmt_admin_store_view'); } catch (_) {}
+            const rawRedirect = params.get('redirect') ? decodeURIComponent(params.get('redirect')) : '';
+            const isAdminRedirect = /(?:^|\/)admin\/[a-z0-9_-]+\.html/i.test(rawRedirect);
+            window.location.replace(isAdminRedirect ? rawRedirect : 'admin/index.html');
+          }
+        }).catch(() => {});
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        window.AuthUI.clearFormErrors(form);
+        window.AuthUI.hideFormAlert(alertEl);
+
+        const identifier = identifierInput.value.trim();
+        const password = passwordInput.value;
+
+        let hasError = false;
+        if (!identifier) {
+          window.AuthUI.setFieldError(identifierInput, 'Vui lòng nhập email hoặc tên đăng nhập.');
+          hasError = true;
+        }
+        if (!password) {
+          window.AuthUI.setFieldError(passwordInput, 'Vui lòng nhập mật khẩu.');
+          hasError = true;
+        }
+
+        if (hasError) {
+          window.AuthUI.focusFirstInvalid(form);
+          return;
+        }
+
+        try {
+          window.AuthUI.setButtonLoading(submitBtn, true, 'Đang đăng nhập...');
+          const user = await window.auth.login(identifier, password);
+          App.showToast(`Đăng nhập thành công! Xin chào ${user.fullName}`, 'success');
+
+          try { sessionStorage.removeItem('webbanmt_admin_store_view'); } catch (_) {}
+          setTimeout(() => {
+            const rawRedirect = params.get('redirect') ? decodeURIComponent(params.get('redirect')) : '';
+            if (user && user.role === 'admin') {
+              const isAdminRedirect = /(?:^|\/)admin\/[a-z0-9_-]+\.html/i.test(rawRedirect);
+              window.location.href = isAdminRedirect ? rawRedirect : 'admin/index.html';
+            } else if (rawRedirect) {
+              window.location.href = rawRedirect;
+            } else {
+              window.location.href = 'index.html';
+            }
+          }, 700);
+        } catch (err) {
+          window.AuthUI.setButtonLoading(submitBtn, false, 'Đăng nhập');
+          const msg = err.message || 'Đăng nhập không thành công. Vui lòng thử lại.';
+          window.AuthUI.showFormAlert(alertEl, msg, 'error');
+          if (err.status === 401) {
+            window.AuthUI.setFieldError(passwordInput, 'Vui lòng kiểm tra lại tài khoản hoặc mật khẩu.');
+            passwordInput.focus();
+            passwordInput.select();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

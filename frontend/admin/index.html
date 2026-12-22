@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../assets/techgear-icon.svg">
+  <title>Admin Dashboard - Tổng Quan - TechGear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="index.html" class="admin-brand">
+          <img class="admin-brand-image" src="../assets/techgear-logo-dark.svg" alt="TechGear — Gear Up. Level Up.">
+          <span class="admin-badge">ADMIN</span>
+        </a>
+      </div>
+
+      <nav class="admin-nav">
+        <a href="index.html" class="admin-nav-item active">
+          <i class="fa-solid fa-gauge-high admin-nav-icon" aria-hidden="true"></i>
+          <span>Tổng quan</span>
+        </a>
+        <div class="admin-nav-group open" id="admin-nav-products-group">
+          <div class="admin-nav-parent-row">
+            <a href="products.html" class="admin-nav-item" id="admin-nav-products-link">
+              <i class="fa-solid fa-box-open admin-nav-icon" aria-hidden="true"></i>
+              <span>Quản lý sản phẩm</span>
+            </a>
+            <button type="button" class="admin-nav-group-toggle" aria-expanded="true" aria-label="Thu gọn hoặc mở rộng cụm sản phẩm">
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="admin-nav-sublist" id="admin-sidebar-product-clusters">
+            <a href="products.html" class="admin-subnav-all" data-all-products="true">
+              <i class="fa-solid fa-layer-group admin-cluster-icon" aria-hidden="true"></i>
+              <span class="admin-cluster-label">Tất cả sản phẩm</span>
+              <span class="admin-cluster-count" data-total-products-count></span>
+            </a>
+
+            <div class="admin-cluster-group" data-cluster-id="laptop">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=laptop" class="admin-cluster-link" data-cluster-filter="laptop" data-cluster-cats="laptop-gaming,laptop-van-phong">
+                  <i class="fa-solid fa-laptop admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">Laptop</span>
+                  <span class="admin-cluster-count" data-cluster-count="laptop"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm Laptop">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=laptop-gaming" class="admin-subcat-link" data-cat-filter="laptop-gaming">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Laptop Gaming</span>
+                  <span class="admin-cluster-count" data-cat-count="laptop-gaming"></span>
+                </a>
+                <a href="products.html?cat=laptop-van-phong" class="admin-subcat-link" data-cat-filter="laptop-van-phong">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Laptop Văn Phòng</span>
+                  <span class="admin-cluster-count" data-cat-count="laptop-van-phong"></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="admin-cluster-group" data-cluster-id="pc">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=pc" class="admin-cluster-link" data-cluster-filter="pc" data-cluster-cats="pc-gaming,pc-van-phong">
+                  <i class="fa-solid fa-computer admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">PC - Máy bộ</span>
+                  <span class="admin-cluster-count" data-cluster-count="pc"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm PC - Máy bộ">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=pc-gaming" class="admin-subcat-link" data-cat-filter="pc-gaming">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">PC Gaming</span>
+                  <span class="admin-cluster-count" data-cat-count="pc-gaming"></span>
+                </a>
+                <a href="products.html?cat=pc-van-phong" class="admin-subcat-link" data-cat-filter="pc-van-phong">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">PC Văn Phòng</span>
+                  <span class="admin-cluster-count" data-cat-count="pc-van-phong"></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="admin-cluster-group" data-cluster-id="linh-kien">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=linh-kien" class="admin-cluster-link" data-cluster-filter="linh-kien" data-cluster-cats="cpu,mainboard,vga">
+                  <i class="fa-solid fa-microchip admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">CPU, Main &amp; VGA</span>
+                  <span class="admin-cluster-count" data-cluster-count="linh-kien"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm CPU, Main &amp; VGA">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=cpu" class="admin-subcat-link" data-cat-filter="cpu">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">CPU - Bộ vi xử lý</span>
+                  <span class="admin-cluster-count" data-cat-count="cpu"></span>
+                </a>
+                <a href="products.html?cat=mainboard" class="admin-subcat-link" data-cat-filter="mainboard">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Mainboard - Bo mạch</span>
+                  <span class="admin-cluster-count" data-cat-count="mainboard"></span>
+                </a>
+                <a href="products.html?cat=vga" class="admin-subcat-link" data-cat-filter="vga">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Card đồ họa (VGA)</span>
+                  <span class="admin-cluster-count" data-cat-count="vga"></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="admin-cluster-group" data-cluster-id="luu-tru">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=luu-tru" class="admin-cluster-link" data-cluster-filter="luu-tru" data-cluster-cats="ram,ssd">
+                  <i class="fa-solid fa-memory admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">RAM &amp; Ổ cứng</span>
+                  <span class="admin-cluster-count" data-cluster-count="luu-tru"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm RAM &amp; Ổ cứng">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=ram" class="admin-subcat-link" data-cat-filter="ram">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Bộ nhớ RAM</span>
+                  <span class="admin-cluster-count" data-cat-count="ram"></span>
+                </a>
+                <a href="products.html?cat=ssd" class="admin-subcat-link" data-cat-filter="ssd">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Ổ cứng SSD / HDD</span>
+                  <span class="admin-cluster-count" data-cat-count="ssd"></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="admin-cluster-group" data-cluster-id="ngoai-vi">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=ngoai-vi" class="admin-cluster-link" data-cluster-filter="ngoai-vi" data-cluster-cats="man-hinh,phu-kien">
+                  <i class="fa-solid fa-desktop admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">Màn hình &amp; Phụ kiện</span>
+                  <span class="admin-cluster-count" data-cluster-count="ngoai-vi"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm Màn hình &amp; Phụ kiện">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=man-hinh" class="admin-subcat-link" data-cat-filter="man-hinh">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Màn hình máy tính</span>
+                  <span class="admin-cluster-count" data-cat-count="man-hinh"></span>
+                </a>
+                <a href="products.html?cat=phu-kien" class="admin-subcat-link" data-cat-filter="phu-kien">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Bàn phím &amp; Chuột</span>
+                  <span class="admin-cluster-count" data-cat-count="phu-kien"></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="orders.html" class="admin-nav-item">
+          <i class="fa-solid fa-receipt admin-nav-icon" aria-hidden="true"></i>
+          <span>Quản lý đơn hàng</span>
+        </a>
+        <a href="users.html" class="admin-nav-item">
+          <i class="fa-solid fa-users admin-nav-icon" aria-hidden="true"></i>
+          <span>Quản lý người dùng</span>
+        </a>
+        <a href="reports.html" class="admin-nav-item">
+          <i class="fa-solid fa-chart-column admin-nav-icon" aria-hidden="true"></i>
+          <span>Báo cáo & Thống kê</span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="../index.html?view=store" class="btn btn-outline text-white btn-sm btn-block" style="border-color: rgba(255,255,255,0.2);">
+          🏪 Xem trang bán hàng
+        </a>
+        <button type="button" class="btn btn-danger btn-sm btn-block" id="btn-admin-logout">
+          🚪 Đăng xuất
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="admin-main">
+      <!-- Admin Topbar -->
+      <header class="admin-topbar">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button type="button" class="btn btn-outline btn-sm admin-menu-toggle" style="display:none;" onclick="document.querySelector('.admin-sidebar').classList.toggle('open')">☰</button>
+          <h1 class="admin-topbar-title">Bảng Điều Khiển Tổng Quan</h1>
+        </div>
+
+        <div class="admin-topbar-actions">
+          <a href="../index.html?view=store" class="btn btn-outline btn-sm" target="_blank">
+            🔗 Mở cửa hàng
+          </a>
+          <div class="admin-user-profile">
+            <div class="admin-avatar">AD</div>
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem;">Quản Trị Viên</div>
+              <small style="color: var(--text-muted);">Quản trị viên TechGear</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Admin Content Body -->
+      <div class="admin-content">
+        <!-- 4 Key Metric Cards (Real Business Logic calculated from data) -->
+        <div class="admin-metrics-grid">
+          <!-- Revenue -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-label">DOANH THU THỰC TẾ</div>
+              <div class="metric-value" id="metric-total-revenue" style="color: #2563EB;">0 ₫</div>
+              <div class="metric-sub" style="color: var(--success);">
+                ✓ Đơn đã giao & VNPAY hoàn tất
+              </div>
+            </div>
+            <div class="metric-icon-wrap metric-icon-blue">💰</div>
+          </div>
+
+          <!-- Total Orders -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-label">TỔNG ĐƠN HÀNG</div>
+              <div class="metric-value" id="metric-total-orders">0</div>
+              <div class="metric-sub">Toàn bộ đơn trên hệ thống</div>
+            </div>
+            <div class="metric-icon-wrap metric-icon-amber">📑</div>
+          </div>
+
+          <!-- Total Products -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-label">TỔNG SẢN PHẨM</div>
+              <div class="metric-value" id="metric-total-products">0</div>
+              <div class="metric-sub">Đang niêm yết trong kho</div>
+            </div>
+            <div class="metric-icon-wrap metric-icon-purple">📦</div>
+          </div>
+
+          <!-- Total Customers -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-label">TỔNG KHÁCH HÀNG</div>
+              <div class="metric-value" id="metric-total-customers">0</div>
+              <div class="metric-sub">Tài khoản thành viên</div>
+            </div>
+            <div class="metric-icon-wrap metric-icon-green">👥</div>
+          </div>
+        </div>
+
+        <!-- Charts and Top Products Grid -->
+        <div class="admin-charts-grid">
+          <!-- Chart Card -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Thống kê phân bổ trạng thái đơn hàng</h3>
+              <span class="badge badge-primary">Dữ liệu thời gian thực</span>
+            </div>
+            <div id="dashboard-chart-container">
+              <!-- Rendered by AdminController -->
+            </div>
+          </div>
+
+          <!-- Top Products Card -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Sản phẩm đánh giá cao</h3>
+              <a href="products.html" style="font-size: 0.8rem; color: var(--accent);">Xem tất cả →</a>
+            </div>
+            <div id="dashboard-top-products">
+              <!-- Rendered by AdminController -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders Data Table -->
+        <div class="admin-table-container">
+          <div class="table-toolbar">
+            <h3 style="font-size: 1.1rem; margin: 0;">Đơn hàng mới tiếp nhận</h3>
+            <a href="orders.html" class="btn btn-outline btn-sm">Xem tất cả đơn hàng →</a>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="admin-data-table">
+              <thead>
+                <tr>
+                  <th>Mã Đơn</th>
+                  <th>Khách Hàng</th>
+                  <th>Ngày Đặt</th>
+                  <th>Tổng Tiền</th>
+                  <th>Phương Thức</th>
+                  <th>Trạng Thái</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-recent-orders">
+                <!-- Rendered by AdminController -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/orders.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AdminController.initDashboard();
+
+      document.getElementById('btn-admin-logout').addEventListener('click', () => {
+        App.confirmAction('Bạn có chắc chắn muốn đăng xuất khỏi trang Quản trị?', () => {
+          window.auth.logout();
+          window.location.href = '../login.html';
+        }, 'Đăng xuất Admin');
+      });
+    });
+  </script>
+</body>
+</html>

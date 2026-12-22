@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="108" viewBox="0 0 370 108" role="img" aria-labelledby="title desc">
+  <title id="title">TechGear</title>
+  <desc id="desc">TechGear — Gear Up. Level Up.</desc>
+  <rect x="10" y="10" width="88" height="88" rx="22" fill="#101828"/>
+  <path d="M24 29h54v12H57v38H45V41H24z" fill="#fff"/>
+  <path d="M57 35h15v14h9" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="83" cy="49" r="4" fill="#60A5FA"/>
+  <text x="116" y="53" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.8">
+    <tspan fill="#fff">Tech</tspan><tspan fill="#60A5FA">Gear</tspan>
+  </text>
+  <text x="119" y="82" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.15" fill="#93C5FD">Gear Up. Level Up.</text>
+</svg>

@@ -1,36 +1,16 @@
 {
-  "name": "store-anh",
+  "name": "techgear-workspace",
   "version": "2.0.0",
-  "description": "Cửa hàng Store Anh bán máy tính và linh kiện công nghệ - Full-stack E-commerce Application",
-  "main": "server/server.js",
+  "private": true,
+  "description": "TechGear Full-Stack Application (frontend & backend)",
   "scripts": {
-    "start": "node server/server.js",
-    "dev": "node server/server.js",
-    "migrate": "node scripts/migrate.js",
-    "seed": "node scripts/seed.js",
-    "db:init": "node scripts/migrate.js && node scripts/seed.js",
-    "test": "node --test tests/all.test.js"
-  },
-  "keywords": [
-    "ecommerce",
-    "computer-store",
-    "express",
-    "mysql",
-    "vnpay",
-    "fullstack"
-  ],
-  "author": "Store Anh Team",
-  "license": "ISC",
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "cookie-parser": "^1.4.7",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "express-rate-limit": "^7.5.0",
-    "helmet": "^8.0.0",
-    "jsonwebtoken": "^9.0.2",
-    "mysql2": "^3.12.0"
-  },
-  "devDependencies": {}
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "frontend": "npm --prefix frontend start",
+    "backend": "npm --prefix backend start",
+    "migrate": "npm --prefix backend run migrate",
+    "seed": "npm --prefix backend run seed",
+    "db:init": "npm --prefix backend run db:init",
+    "test": "npm --prefix backend test"
+  }
 }

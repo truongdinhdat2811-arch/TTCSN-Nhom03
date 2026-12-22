@@ -1,4 +1,4 @@
-# Store Anh - HỆ THỐNG THƯƠNG MẠI ĐIỆN TỬ BÁN LẺ MÁY TÍNH & LINH KIỆN CÔNG NGHỆ (FULL-STACK)
+# TechGear - HỆ THỐNG THƯƠNG MẠI ĐIỆN TỬ BÁN LẺ MÁY TÍNH & LINH KIỆN CÔNG NGHỆ (FULL-STACK)
 
 > **Dự án Bài tập lớn / Đồ án học phần Phát triển Ứng dụng Web**  
 > **Kiến trúc Full-Stack:** Frontend Pure HTML5, CSS3 Responsive & Vanilla JavaScript (ES6+) kết nối Backend Node.js (Express REST API) và Cơ sở dữ liệu quan hệ MySQL / MariaDB.  
@@ -8,7 +8,7 @@
 
 ## 1. TỔNG QUAN KIẾN TRÚC HỆ THỐNG
 
-Dự án **Store Anh** được nâng cấp toàn diện từ prototype LocalStorage thành ứng dụng Full-Stack chuẩn production-ready với 3 tầng độc lập:
+Dự án **TechGear** được nâng cấp toàn diện từ prototype LocalStorage thành ứng dụng Full-Stack chuẩn production-ready với 3 tầng độc lập:
 
 ```mermaid
 flowchart TD
@@ -186,7 +186,7 @@ erDiagram
 - **HTML5:** Semantic HTML (`header`, `main`, `nav`, `section`, `article`, `footer`).
 - **CSS3:** Biến CSS Variables, Layout Flexbox và CSS Grid, 100% Responsive trên Mobile/Tablet/Desktop.
 - **Pure JavaScript (ES6+):** Mô hình module, Fetch API client kết nối trực tiếp REST backend, xử lý bất đồng bộ `async/await`.
-- **LocalStorage:** Được thu gọn chỉ để lưu tạm giỏ hàng draft phía client và token tra cứu đơn của khách vãng lai. Toàn bộ giá bán, tính tiền, trừ kho, quyền admin và đơn hàng được tính toán độc quyền bởi Backend.
+- **LocalStorage:** Giỏ hàng draft và token tra cứu đơn khách vãng lai vẫn được lưu phía client. Các cache cũ `webbanmt_users_cache`, `webbanmt_orders_cache` và `webbanmt_current_user` chỉ dùng để sao lưu/đối chiếu dữ liệu lịch sử; dữ liệu đơn hàng và tài khoản mới phải được Backend xác nhận.
 
 ---
 
@@ -260,56 +260,39 @@ npm start
 ```
 *(Trên PowerShell nếu bị chặn script, dùng: `npm.cmd start` hoặc `node server/server.js`)*
 
-Truy cập ứng dụng tại trình duyệt: **`http://localhost:5000`**
+Truy cập ứng dụng tại trình duyệt: **`http://localhost:3000`**
 
 ### 5.5. Chạy bằng Docker Compose (Tùy chọn)
 Nếu máy bạn đã cài sẵn Docker Desktop:
 ```bash
 docker-compose up -d --build
 ```
-Hệ thống sẽ tự khởi tạo MySQL container và Node.js container cùng lúc, sau đó mở tại **`http://localhost:5000`**. Các giá trị mặc định trong Compose chỉ dùng cho phát triển cục bộ; hãy thay chúng trước khi triển khai.
-
+Hệ thống sẽ tự khởi tạo MySQL container và Node.js container cùng lúc, sau đó mở tại **`http://localhost:3000`**. Các giá trị mặc định trong Compose chỉ dùng cho phát triển cục bộ; hãy thay chúng trước khi triển khai.
+----
 ---
 
-## 6. BỘ KIỂM THỬ TỰ ĐỘNG (AUTOMATED TEST SUITE)
+### 5.6. Khôi phục dữ liệu cũ trong trình duyệt
 
-Dự án tích hợp bộ test tự động sử dụng Node.js Native Test Runner (`node --test`), bao quát toàn diện các luồng nghiệp vụ cốt lõi:
+Các bản trước có thể còn dữ liệu trong `webbanmt_users_cache`, `webbanmt_orders_cache`, `webbanmt_current_user`, `webbanmt_token`, `webbanmt_guest_tokens` và `webbanmt_cart_v2`. Hãy mở đúng trình duyệt, profile và origin đã dùng trước đây, đăng nhập Admin, rồi chọn **Xuất dữ liệu cũ JSON** ở trang Quản lý đơn hàng hoặc Quản lý người dùng để tải bản sao an toàn. Chức năng chỉ đọc các cache tài khoản/đơn hàng; giỏ hàng, JWT và guest lookup token không nằm trong tệp xuất.
 
-```bash
-npm test
+Tệp chỉ chứa hồ sơ và đơn hàng cần đối chiếu; mật khẩu, JWT và guest lookup token không được xuất. Tại cùng trình duyệt/origin, nút **Đồng bộ lên máy chủ** nhập các hồ sơ/đơn cũ. Hồ sơ trùng email và đơn trùng mã được bỏ qua; tài khoản mới nhập sẽ khóa để Admin đặt mật khẩu; đơn lịch sử không trừ tồn kho. Bản cục bộ được giữ nguyên sau khi đồng bộ để có thể tải lại bản sao hoặc thử lại an toàn.
+
+Nếu Codex không thấy profile trình duyệt, điều đó không chứng minh dữ liệu đã mất. Hãy tự mở đúng profile/origin và tải JSON trước khi xóa dữ liệu website hoặc chuyển browser profile.
+
+## 6. BỘ KIỂM THỬ TỰ ĐỘNG
+
+Dự án dùng Node.js Native Test Runner. Bộ test tích hợp ghi dữ liệu và chỉ được chạy với một MySQL database riêng có tên chứa `test`, `testing` hoặc `verify`; `tests/testHelper.js` từ chối khởi động nếu `DB_NAME` không thỏa điều kiện này. Không chạy kiểm thử ghi dữ liệu trên database chính.
+
+Ví dụ trên PowerShell (tạo database riêng trước khi chạy migration/seed; không xóa database test cũ):
+
+```powershell
+$env:DB_NAME = 'webbanmt_codex_verify_YYYYMMDD'
+npm.cmd run migrate
+npm.cmd run seed
+npm.cmd test
 ```
 
-### Kết quả kiểm thử: **27 / 27 PASS (100%)**
-1. **Authentication & Role Permissions (9 tests):**
-   - Đăng ký tài khoản mới thành công (mã hóa mật khẩu bằng bcrypt).
-   - Từ chối đăng ký khi trùng email.
-   - Đăng nhập khách hàng trả về JWT token và gán httpOnly cookie.
-   - Đăng nhập quản trị viên admin.
-   - Từ chối đăng nhập khi sai mật khẩu.
-   - Endpoint `GET /api/auth/me` lấy thông tin cá nhân an toàn.
-   - Bảo vệ phân quyền: Khách hàng gọi API admin bị chặn **403 Forbidden**.
-   - Admin gọi API admin thành công **200 OK**.
-2. **Product Catalog & Admin CRUD (8 tests):**
-   - Xem danh sách sản phẩm phân trang.
-   - Lọc sản phẩm theo danh mục (`cat=laptop-gaming`).
-   - Tìm kiếm sản phẩm theo từ khóa (`q=ROG`).
-   - Lấy chi tiết thông số kỹ thuật 1 sản phẩm.
-   - Khách hàng không thể thêm sản phẩm (chặn 403).
-   - Admin thêm sản phẩm mới vào database.
-   - Admin cập nhật thông tin sản phẩm.
-   - Admin xóa sản phẩm khỏi database.
-3. **Order Creation & Stock Management (6 tests):**
-   - Tạo đơn hàng: Backend tự lấy giá trong database để tính tổng tiền, không tin giá từ client; trừ tồn kho bằng transaction row-lock (`FOR UPDATE`).
-   - Kiểm tra tồn kho: Từ chối tạo đơn khi số lượng đặt mua vượt quá tồn kho thực tế.
-   - Quyền riêng tư (Privacy Guard): Khách hàng A không thể xem đơn hàng của Khách hàng B (chặn 403).
-   - Khách hàng B xem đúng đơn của chính mình.
-   - Admin có quyền xem mọi đơn hàng trong hệ thống.
-   - Hủy đơn hàng: Tự động hoàn lại số lượng tồn kho vào database **chính xác 1 lần**, ngăn chặn việc gọi lặp làm sai lệch kho.
-4. **VNPAY Payments & Signature Security (4 tests):**
-   - Tạo đơn hàng chờ thanh toán bằng hình thức VNPAY.
-   - Kiểm tra chữ ký số: Từ chối khi query string bị sửa đổi hoặc giả mạo chữ ký (Invalid Checksum 400).
-   - Xử lý callback hợp lệ có chữ ký đúng: Đánh dấu đơn hàng thành công `payment_status = 'paid'`.
-   - Tính lũy đẳng (Idempotent): Gửi lại callback lặp nhiều lần không ghi nhận thanh toán trùng hay sai số tiền.
+Các test bao gồm đăng ký/đăng nhập/hồ sơ và khóa tài khoản; API/Admin accounts và orders; đơn đăng nhập/guest, giá, kho, rollback transaction và guest lookup; sandbox/VNPAY authorization và thanh toán; lỗi API/database; dữ liệu local-only, export/import idempotent, không chuyển mật khẩu rõ hoặc trừ kho lịch sử; và xử lý an toàn nội dung động trong giao diện. Kết quả số lượng test ghi trong báo cáo công việc tương ứng với lần chạy thực tế, không phải số cố định trong README.
 
 ---
 
@@ -337,7 +320,7 @@ Nếu khách mua hàng không đăng nhập, hệ thống tự động sinh mộ
 
 ### 7.5. Tích hợp VNPAY Sandbox thật & Mô phỏng Test
 - Chữ ký điện tử được tính bằng hàm băm bí mật `HMAC-SHA512` theo đúng chuẩn kỹ thuật của VNPAY.
-- Giao diện giả lập thanh toán (`payment/processing.html`) kết nối trực tiếp với backend qua endpoint `/api/payments/sandbox-checkout`, cho phép thầy cô kiểm thử cả 3 kịch bản: **Thành công (00)**, **Thất bại/Thẻ hết tiền (24)** và **Hủy giao dịch** mà không cần thẻ ngân hàng thật.
+- Giao diện giả lập thanh toán (`payment/processing.html`) kết nối với endpoint `/api/payments/sandbox-checkout` chỉ bật ngoài môi trường production. Server xác nhận quyền sở hữu đơn (hoặc guest lookup token hợp lệ), phương thức VNPAY và ghi trạng thái thanh toán cùng bản ghi payment trong transaction. Endpoint này mô phỏng; không thay thế callback đã ký của VNPAY.
 
 ---
 
@@ -378,6 +361,27 @@ Nếu khách mua hàng không đăng nhập, hệ thống tự động sinh mộ
 
 ## 9. THÀNH VIÊN THỰC HIỆN & BẢN QUYỀN
 
-- **Dự án:** Store Anh - Website Thương mại điện tử Bán lẻ Máy tính & Công nghệ
+- **Dự án:** TechGear - Website Thương mại điện tử Bán lẻ Máy tính & Công nghệ
 - **Học phần:** Bài tập lớn / Đồ án Lập trình Web Full-Stack
 - **Bản quyền:** © 2026 Nhóm sinh viên Công nghệ Thông tin. Mọi quyền được bảo lưu.
+
+
+
+
+-----CÁC BƯỚC CHẠY CŨ------------
+*-*-*-các bước chạy
+cd "F:\btl (2)\btl" --- tùy theo nơi đẻ file của máy 
+node -v = v26.13.0
+npm.cmd -v = 11.20.0
+netstat -ano | findstr :3000
+--Khởi tạo database
+ & "C:\Program Files\nodejs\npm.cmd" run db:init
+--chạy chương trình
+ & "C:\Program Files\nodejs\npm.cmd" run dev
+taskkill /PID 14104 /F
+
+
+
+
+-------NEWWWWW--------
+ ,,,   npm start  ,,,, chỉ vậy thôi "Nhớ bật SQL trước ooke"

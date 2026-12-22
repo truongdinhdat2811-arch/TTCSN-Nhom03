@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/techgear-icon.svg">
+  <title>Chi Tiết Sản Phẩm - TechGear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="topbar">
+    <div class="container topbar-content">
+      <div>
+        <span>🔥 Cam kết linh kiện chính hãng 100% - Bảo hành 1 đổi 1 trong 30 ngày</span>
+      </div>
+      <div class="topbar-links">
+        <span>📞 Hotline hỗ trợ: <strong style="color:#ffffff;">1800 6868</strong></span>
+        <a href="orders.html">Tra cứu đơn hàng</a>
+        <a href="admin/index.html" style="color: #60A5FA;">⚡ Quản trị Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand-logo brand-logo--header" aria-label="TechGear — Gear Up. Level Up."><picture class="brand-logo-art"><source media="(max-width: 768px)" srcset="assets/techgear-mobile.svg"><img class="brand-logo-image" src="assets/techgear-logo-dark.svg" alt="TechGear — Gear Up. Level Up."></picture></a>
+
+      <div class="header-search">
+        <form class="header-search-form" id="global-search-form">
+          <input type="text" name="q" class="search-input" placeholder="Tìm kiếm Laptop, PC Gaming, RTX 4070, Màn hình..." autocomplete="off">
+          <button type="submit" class="search-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Tìm</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="header-actions">
+        <div id="header-user-menu"></div>
+        <a href="cart.html" class="header-action-btn" id="header-cart-btn">
+          <div class="header-action-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="badge-cart-count" style="display: none;">0</span>
+          </div>
+          <div class="header-action-text">
+            <span class="header-action-sub">Giỏ hàng</span>
+            <span class="header-action-title">Thanh toán</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <nav class="category-navbar" aria-label="Danh mục sản phẩm">
+      <div class="container">
+        <ul class="category-nav-list">
+          <li><a href="products.html" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg><span>Tất Cả</span></a></li>
+          <li><a href="products.html?cat=laptop-gaming" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="0.8" fill="currentColor"/><circle cx="18" cy="11" r="0.8" fill="currentColor"/></svg><span>Laptop Gaming</span></a></li>
+          <li><a href="products.html?cat=laptop-van-phong" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg><span>Laptop Văn Phòng</span></a></li>
+          <li><a href="products.html?cat=pc-gaming" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="14" r="3"/><line x1="9" y1="6" x2="15" y2="6"/></svg><span>PC Gaming</span></a></li>
+          <li><a href="products.html?cat=pc-van-phong" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>PC Văn Phòng</span></a></li>
+          <li><a href="products.html?cat=vga" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="8.5" cy="11.5" r="2.5"/><circle cx="15.5" cy="11.5" r="2.5"/><line x1="6" y1="17" x2="6" y2="20"/><line x1="11" y1="17" x2="11" y2="20"/></svg><span>Card Đồ Họa</span></a></li>
+          <li><a href="products.html?cat=mainboard" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="5" height="5" rx="1"/><line x1="16" y1="7" x2="16" y2="13"/><line x1="7" y1="16" x2="17" y2="16"/></svg><span>Mainboard</span></a></li>
+          <li><a href="products.html?cat=cpu" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><line x1="9" y1="2" x2="9" y2="6"/><line x1="15" y1="2" x2="15" y2="6"/><line x1="9" y1="18" x2="9" y2="22"/><line x1="15" y1="18" x2="15" y2="22"/><line x1="2" y1="9" x2="6" y2="9"/><line x1="2" y1="15" x2="6" y2="15"/><line x1="18" y1="9" x2="22" y2="9"/><line x1="18" y1="15" x2="22" y2="15"/></svg><span>CPU</span></a></li>
+          <li><a href="products.html?cat=man-hinh" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Màn Hình</span></a></li>
+          <li><a href="products.html?cat=ram" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/><line x1="14" y1="11" x2="14" y2="13"/><line x1="18" y1="11" x2="18" y2="13"/></svg><span>RAM &amp; SSD</span></a></li>
+          <li><a href="products.html?cat=phu-kien&amp;q=Chu%E1%BB%99t" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6"/><line x1="12" y1="7" x2="12" y2="11"/></svg><span>Chuột</span></a></li>
+          <li><a href="products.html?cat=phu-kien&amp;q=B%C3%A0n%20Ph%C3%ADm" class="category-nav-item"><svg class="category-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6.01" y2="10"/><line x1="10" y1="10" x2="10.01" y2="10"/><line x1="14" y1="10" x2="14.01" y2="10"/><line x1="18" y1="10" x2="18.01" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/></svg><span>Bàn Phím</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Product Detail Container -->
+  <main class="container" style="padding-bottom: 3rem;">
+    <div id="product-detail-container">
+      <!-- Injected dynamically via ProductsPage.initDetail() -->
+    </div>
+
+    <!-- Related Products -->
+    <section class="section" style="padding-top: 1rem; border-top: 1px solid var(--border-color);">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Sản phẩm liên quan cùng phân khúc</h2>
+      </div>
+      <div class="products-grid" id="related-products-grid">
+        <!-- Injected dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo brand-logo--footer" style="margin-bottom: 1rem;" aria-label="TechGear — Gear Up. Level Up."><img class="brand-logo-image" src="assets/techgear-logo-dark.svg" alt="TechGear — Gear Up. Level Up."></a>
+          <p style="color: #94A3B8; font-size: 0.875rem; line-height: 1.6; margin-bottom: 1.25rem;">
+            Hệ thống bán lẻ máy tính xách tay, PC Gaming, linh kiện phần cứng và thiết bị công nghệ chính hãng hàng đầu Việt Nam.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Về TechGear</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="products.html">Sản phẩm</a></li>
+            <li><a href="orders.html">Đơn hàng</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Hỗ trợ khách hàng</h4>
+          <ul class="footer-links">
+            <li><a href="#">Chính sách bảo hành</a></li>
+            <li><a href="#">Đổi trả hàng 30 ngày</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Thanh toán an toàn</h4>
+          <p style="font-size: 0.85rem;">Hỗ trợ cổng thanh toán trực tuyến VNPAY và nhận hàng thanh toán COD.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 TechGear - Bản quyền thuộc về Đồ Án Sinh Viên CNTT.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/products.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ProductsPage.initDetail();
+    });
+  </script>
+</body>
+</html>

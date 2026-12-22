@@ -14,14 +14,16 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./scripts/schema.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./backend/scripts/schema.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       timeout: 10s
       retries: 5
 
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: store_anh_app
     restart: always
     depends_on:
@@ -44,8 +46,9 @@ services:
       VNP_URL: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
       VNP_RETURN_URL: http://localhost:5000/payment/result.html
     volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules
+      - ./frontend:/usr/src/app/frontend
+      - ./backend:/usr/src/app/backend
+      - /usr/src/app/backend/node_modules
 
 volumes:
   mysql_data:

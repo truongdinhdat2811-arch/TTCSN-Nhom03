@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../assets/techgear-icon.svg">
+  <title>Admin - Quản Lý Sản Phẩm - TechGear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="index.html" class="admin-brand">
+          <img class="admin-brand-image" src="../assets/techgear-logo-dark.svg" alt="TechGear — Gear Up. Level Up.">
+          <span class="admin-badge">ADMIN</span>
+        </a>
+      </div>
+
+      <nav class="admin-nav">
+        <a href="index.html" class="admin-nav-item">
+          <i class="fa-solid fa-gauge-high admin-nav-icon" aria-hidden="true"></i>
+          <span>Tổng quan</span>
+        </a>
+        <div class="admin-nav-group open" id="admin-nav-products-group">
+          <div class="admin-nav-parent-row">
+            <a href="products.html" class="admin-nav-item active" id="admin-nav-products-link">
+              <i class="fa-solid fa-box-open admin-nav-icon" aria-hidden="true"></i>
+              <span>Quản lý sản phẩm</span>
+            </a>
+            <button type="button" class="admin-nav-group-toggle" aria-expanded="true" aria-label="Thu gọn hoặc mở rộng cụm sản phẩm">
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="admin-nav-sublist" id="admin-sidebar-product-clusters">
+            <a href="products.html" class="admin-subnav-all active" data-all-products="true">
+              <i class="fa-solid fa-layer-group admin-cluster-icon" aria-hidden="true"></i>
+              <span class="admin-cluster-label">Tất cả sản phẩm</span>
+              <span class="admin-cluster-count" data-total-products-count></span>
+            </a>
+
+            <div class="admin-cluster-group" data-cluster-id="laptop">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=laptop" class="admin-cluster-link" data-cluster-filter="laptop" data-cluster-cats="laptop-gaming,laptop-van-phong">
+                  <i class="fa-solid fa-laptop admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">Laptop</span>
+                  <span class="admin-cluster-count" data-cluster-count="laptop"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm Laptop">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=laptop-gaming" class="admin-subcat-link" data-cat-filter="laptop-gaming">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Laptop Gaming</span>
+                  <span class="admin-cluster-count" data-cat-count="laptop-gaming"></span>
+                </a>
+                <a href="products.html?cat=laptop-van-phong" class="admin-subcat-link" data-cat-filter="laptop-van-phong">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Laptop Văn Phòng</span>
+                  <span class="admin-cluster-count" data-cat-count="laptop-van-phong"></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="admin-cluster-group" data-cluster-id="pc">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=pc" class="admin-cluster-link" data-cluster-filter="pc" data-cluster-cats="pc-gaming,pc-van-phong">
+                  <i class="fa-solid fa-computer admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">PC - Máy bộ</span>
+                  <span class="admin-cluster-count" data-cluster-count="pc"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm PC - Máy bộ">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=pc-gaming" class="admin-subcat-link" data-cat-filter="pc-gaming">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">PC Gaming</span>
+                  <span class="admin-cluster-count" data-cat-count="pc-gaming"></span>
+                </a>
+                <a href="products.html?cat=pc-van-phong" class="admin-subcat-link" data-cat-filter="pc-van-phong">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">PC Văn Phòng</span>
+                  <span class="admin-cluster-count" data-cat-count="pc-van-phong"></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="admin-cluster-group" data-cluster-id="linh-kien">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=linh-kien" class="admin-cluster-link" data-cluster-filter="linh-kien" data-cluster-cats="cpu,mainboard,vga">
+                  <i class="fa-solid fa-microchip admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">CPU, Main &amp; VGA</span>
+                  <span class="admin-cluster-count" data-cluster-count="linh-kien"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm CPU, Main &amp; VGA">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=cpu" class="admin-subcat-link" data-cat-filter="cpu">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">CPU - Bộ vi xử lý</span>
+                  <span class="admin-cluster-count" data-cat-count="cpu"></span>
+                </a>
+                <a href="products.html?cat=mainboard" class="admin-subcat-link" data-cat-filter="mainboard">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Mainboard - Bo mạch</span>
+                  <span class="admin-cluster-count" data-cat-count="mainboard"></span>
+                </a>
+                <a href="products.html?cat=vga" class="admin-subcat-link" data-cat-filter="vga">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Card đồ họa (VGA)</span>
+                  <span class="admin-cluster-count" data-cat-count="vga"></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="admin-cluster-group" data-cluster-id="luu-tru">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=luu-tru" class="admin-cluster-link" data-cluster-filter="luu-tru" data-cluster-cats="ram,ssd">
+                  <i class="fa-solid fa-memory admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">RAM &amp; Ổ cứng</span>
+                  <span class="admin-cluster-count" data-cluster-count="luu-tru"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm RAM &amp; Ổ cứng">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=ram" class="admin-subcat-link" data-cat-filter="ram">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Bộ nhớ RAM</span>
+                  <span class="admin-cluster-count" data-cat-count="ram"></span>
+                </a>
+                <a href="products.html?cat=ssd" class="admin-subcat-link" data-cat-filter="ssd">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Ổ cứng SSD / HDD</span>
+                  <span class="admin-cluster-count" data-cat-count="ssd"></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="admin-cluster-group" data-cluster-id="ngoai-vi">
+              <div class="admin-cluster-row">
+                <a href="products.html?group=ngoai-vi" class="admin-cluster-link" data-cluster-filter="ngoai-vi" data-cluster-cats="man-hinh,phu-kien">
+                  <i class="fa-solid fa-desktop admin-cluster-icon" aria-hidden="true"></i>
+                  <span class="admin-cluster-label">Màn hình &amp; Phụ kiện</span>
+                  <span class="admin-cluster-count" data-cluster-count="ngoai-vi"></span>
+                </a>
+                <button type="button" class="admin-cluster-toggle" aria-expanded="false" aria-label="Danh mục con cụm Màn hình &amp; Phụ kiện">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="admin-cluster-children">
+                <a href="products.html?cat=man-hinh" class="admin-subcat-link" data-cat-filter="man-hinh">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Màn hình máy tính</span>
+                  <span class="admin-cluster-count" data-cat-count="man-hinh"></span>
+                </a>
+                <a href="products.html?cat=phu-kien" class="admin-subcat-link" data-cat-filter="phu-kien">
+                  <span class="admin-subcat-dot" aria-hidden="true"></span>
+                  <span class="admin-subcat-label">Bàn phím &amp; Chuột</span>
+                  <span class="admin-cluster-count" data-cat-count="phu-kien"></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="orders.html" class="admin-nav-item">
+          <i class="fa-solid fa-receipt admin-nav-icon" aria-hidden="true"></i>
+          <span>Quản lý đơn hàng</span>
+        </a>
+        <a href="users.html" class="admin-nav-item">
+          <i class="fa-solid fa-users admin-nav-icon" aria-hidden="true"></i>
+          <span>Quản lý người dùng</span>
+        </a>
+        <a href="reports.html" class="admin-nav-item">
+          <i class="fa-solid fa-chart-column admin-nav-icon" aria-hidden="true"></i>
+          <span>Báo cáo & Thống kê</span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="../index.html?view=store" class="btn btn-outline text-white btn-sm btn-block" style="border-color: rgba(255,255,255,0.2);">
+          🏪 Xem trang bán hàng
+        </a>
+        <button type="button" class="btn btn-danger btn-sm btn-block" id="btn-admin-logout">
+          🚪 Đăng xuất
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button type="button" class="btn btn-outline btn-sm admin-menu-toggle" style="display:none;" onclick="document.querySelector('.admin-sidebar').classList.toggle('open')">☰</button>
+          <h1 class="admin-topbar-title">Quản Lý Sản Phẩm</h1>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" class="btn btn-outline" id="btn-open-bulk-discount" onclick="AdminController.openBulkDiscountModal()">
+            <i class="fa-solid fa-tags" aria-hidden="true"></i> Giảm giá hàng loạt
+          </button>
+          <button type="button" class="btn btn-primary" onclick="AdminController.openAddProductModal()">
+            ➕ Thêm sản phẩm mới
+          </button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="admin-table-container">
+          <!-- Toolbar Filter & Search -->
+          <div class="table-toolbar">
+            <div class="table-search">
+              <input type="text" id="admin-prod-search" class="form-control" placeholder="Tìm kiếm theo tên, SKU, hãng...">
+            </div>
+            <div class="table-filters">
+              <select id="admin-prod-category-filter" class="form-control" style="width: auto;">
+                <option value="">-- Tất cả danh mục --</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Selection Bulk Action Bar -->
+          <div class="bulk-selection-bar" id="bulk-selection-bar" style="display: none;">
+            <div class="bulk-selection-info">
+              <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+              <span>Đã chọn <strong id="bulk-selected-count">0</strong> sản phẩm</span>
+            </div>
+            <div class="bulk-selection-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="AdminController.openBulkDiscountModal('selected')">
+                <i class="fa-solid fa-percent" aria-hidden="true"></i> Giảm giá các SP đã chọn
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="AdminController.clearSelectedProducts()">
+                Bỏ chọn
+              </button>
+            </div>
+          </div>
+
+          <!-- Products Table -->
+          <div style="overflow-x: auto;">
+            <table class="admin-data-table">
+              <thead>
+                <tr>
+                  <th style="width: 42px; text-align: center;">
+                    <input type="checkbox" id="admin-prod-select-all" aria-label="Chọn tất cả sản phẩm">
+                  </th>
+                  <th style="width: 60px;">Ảnh</th>
+                  <th>Mã SKU</th>
+                  <th>Tên Sản Phẩm</th>
+                  <th>Danh Mục</th>
+                  <th>Giá Bán</th>
+                  <th>Tồn Kho</th>
+                  <th style="width: 100px;">Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body">
+                <!-- Rendered dynamically by AdminController.initProducts() -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal-overlay" id="modal-product-form">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-product-title">Thêm sản phẩm mới</h3>
+        <button type="button" class="modal-close" onclick="App.closeModal('modal-product-form')">&times;</button>
+      </div>
+      <form id="product-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="prod-name">Tên sản phẩm <span class="required">*</span></label>
+            <input type="text" id="prod-name" class="form-control" placeholder="Ví dụ: Laptop Gaming ASUS ROG Strix G16..." required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="prod-sku">Mã SKU <span class="required">*</span></label>
+              <input type="text" id="prod-sku" class="form-control" placeholder="LAP-NEW-01" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-brand">Thương hiệu <span class="required">*</span></label>
+              <input type="text" id="prod-brand" class="form-control" placeholder="ASUS, Apple, Dell, Intel..." required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="prod-category">Danh mục <span class="required">*</span></label>
+              <select id="prod-category" class="form-control" required>
+                <option value="laptop-gaming">Laptop Gaming</option>
+                <option value="laptop-van-phong">Laptop Văn Phòng</option>
+                <option value="pc-gaming">PC Gaming</option>
+                <option value="pc-van-phong">PC Văn Phòng</option>
+                <option value="vga">Card Đồ Họa (VGA)</option>
+                <option value="mainboard">Mainboard - Bo Mạch Chủ</option>
+                <option value="cpu">CPU - Bộ Vi Xử Lý</option>
+                <option value="ram">Bộ Nhớ RAM</option>
+                <option value="ssd">Ổ Cứng SSD / HDD</option>
+                <option value="man-hinh">Màn Hình Máy Tính</option>
+                <option value="phu-kien">Bàn Phím & Chuột</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-stock">Số lượng tồn kho <span class="required">*</span></label>
+              <input type="number" id="prod-stock" class="form-control" min="0" value="10" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="prod-price">Giá bán (VND) <span class="required">*</span></label>
+              <input type="number" id="prod-price" class="form-control" min="0" step="10000" placeholder="15990000" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-original-price">Giá gốc niêm yết (VND)</label>
+              <input type="number" id="prod-original-price" class="form-control" min="0" step="10000" placeholder="18990000">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prod-image">URL Hình ảnh</label>
+            <input type="text" id="prod-image" class="form-control" placeholder="https://images.unsplash.com/... hoặc để trống">
+            <small class="form-hint">Nếu để trống, hệ thống sẽ tự động tạo ảnh minh họa công nghệ đồng bộ.</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prod-desc">Mô tả tóm tắt sản phẩm</label>
+            <textarea id="prod-desc" class="form-control" rows="3" placeholder="Đặc điểm nổi bật, tản nhiệt, đối tượng phù hợp..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="App.closeModal('modal-product-form')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bulk Discount Modal -->
+  <div class="modal-overlay" id="modal-bulk-discount">
+    <div class="modal-box" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-tags" style="color: #2563EB;" aria-hidden="true"></i> Giảm Giá Đồng Thời Nhiều Sản Phẩm</h3>
+        <button type="button" class="modal-close" onclick="App.closeModal('modal-bulk-discount')">&times;</button>
+      </div>
+      <form id="bulk-discount-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="bulk-discount-scope">Phạm vi áp dụng <span class="required">*</span></label>
+            <select id="bulk-discount-scope" class="form-control">
+              <option value="selected">Các sản phẩm đã tick chọn trong bảng (0 sản phẩm)</option>
+              <option value="category">Toàn bộ sản phẩm theo danh mục</option>
+              <option value="all">Toàn bộ sản phẩm trên cửa hàng</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="bulk-discount-category-wrap" style="display: none;">
+            <label class="form-label" for="bulk-discount-category">Chọn danh mục áp dụng <span class="required">*</span></label>
+            <select id="bulk-discount-category" class="form-control">
+              <option value="">-- Chọn danh mục --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bulk-discount-type">Hình thức giảm giá <span class="required">*</span></label>
+            <select id="bulk-discount-type" class="form-control">
+              <option value="percent">Giảm theo phần trăm (%)</option>
+              <option value="fixed">Giảm trực tiếp số tiền (VND)</option>
+              <option value="clear">Gỡ giảm giá (khôi phục về giá gốc niêm yết)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="bulk-discount-value-wrap">
+            <label class="form-label" for="bulk-discount-value" id="bulk-discount-value-label">Mức giảm (%) <span class="required">*</span></label>
+            <input type="number" id="bulk-discount-value" class="form-control" min="1" max="90" step="1" placeholder="Ví dụ: 15" value="10">
+            <div class="bulk-quick-pills" id="bulk-quick-percent-pills">
+              <button type="button" class="bulk-quick-pill" data-quick-pct="5">-5%</button>
+              <button type="button" class="bulk-quick-pill" data-quick-pct="10">-10%</button>
+              <button type="button" class="bulk-quick-pill" data-quick-pct="15">-15%</button>
+              <button type="button" class="bulk-quick-pill" data-quick-pct="20">-20%</button>
+              <button type="button" class="bulk-quick-pill" data-quick-pct="30">-30%</button>
+            </div>
+            <small class="form-hint" id="bulk-discount-hint">Tính trên giá gốc niêm yết, giá sau giảm tự làm tròn hàng nghìn VND.</small>
+          </div>
+
+          <div class="bulk-preview-box" id="bulk-discount-preview">
+            Chọn phạm vi và mức giảm để áp dụng đồng thời cho nhiều sản phẩm.
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="App.closeModal('modal-bulk-discount')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary" id="btn-bulk-discount-submit">
+            <i class="fa-solid fa-check" aria-hidden="true"></i> Áp dụng giảm giá
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/orders.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AdminController.initProducts();
+
+      document.getElementById('btn-admin-logout').addEventListener('click', () => {
+        App.confirmAction('Bạn có chắc chắn muốn đăng xuất khỏi trang Quản trị?', () => {
+          window.auth.logout();
+          window.location.href = '../login.html';
+        }, 'Đăng xuất Admin');
+      });
+    });
+  </script>
+</body>
+</html>
