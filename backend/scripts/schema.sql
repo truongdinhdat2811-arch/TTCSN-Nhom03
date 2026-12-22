@@ -1,5 +1,5 @@
 -- ==============================================================================
--- Store Anh - COMPLETE DATABASE SCHEMA (MySQL 8.0 / MariaDB 10.4+)
+-- TechGear - COMPLETE DATABASE SCHEMA (MySQL 8.0 / MariaDB 10.4+)
 -- ==============================================================================
 
 CREATE DATABASE IF NOT EXISTS webbanmt_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

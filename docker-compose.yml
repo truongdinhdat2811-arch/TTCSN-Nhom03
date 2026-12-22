@@ -3,13 +3,13 @@ version: '3.8'
 services:
   db:
     image: mysql:8.0
-    container_name: store_anh_mysql
+    container_name: techgear_mysql
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-store_anh_local_root_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-techgear_local_root_password}
       MYSQL_DATABASE: ${DB_NAME:-webbanmt_db}
-      MYSQL_USER: ${MYSQL_USER:-store_anh_user}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-store_anh_local_password}
+      MYSQL_USER: ${MYSQL_USER:-techgear_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-techgear_local_password}
     ports:
       - "3306:3306"
     volumes:
@@ -24,7 +24,7 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    container_name: store_anh_app
+    container_name: techgear_app
     restart: always
     depends_on:
       db:
@@ -36,8 +36,8 @@ services:
       PORT: 3000
       DB_HOST: db
       DB_PORT: 3306
-      DB_USER: ${MYSQL_USER:-store_anh_user}
-      DB_PASSWORD: ${MYSQL_PASSWORD:-store_anh_local_password}
+      DB_USER: ${MYSQL_USER:-techgear_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-techgear_local_password}
       DB_NAME: ${DB_NAME:-webbanmt_db}
       JWT_SECRET: ${JWT_SECRET:-replace_with_a_long_random_secret_before_deployment}
       COOKIE_SECRET: ${COOKIE_SECRET:-replace_with_a_long_random_cookie_secret}

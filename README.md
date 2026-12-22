@@ -8,20 +8,20 @@
 
 ## 1. TỔNG QUAN KIẾN TRÚC HỆ THỐNG
 
-Dự án **TechGear** được nâng cấp toàn diện từ prototype LocalStorage thành ứng dụng Full-Stack chuẩn production-ready với 3 tầng độc lập:
+Dự án **TechGear** được nâng cấp toàn diện từ prototype LocalStorage thành ứng dụng Full-Stack chuẩn production-ready, tách biệt rõ ràng 2 thư mục **`frontend/`** và **`backend/`** theo kiến trúc 3 tầng độc lập:
 
 ```mermaid
 flowchart TD
-    subgraph Frontend["Client-Side (Trình duyệt)"]
+    subgraph Frontend["Client-Side (frontend/)"]
         UI["Pure HTML5 + CSS3 (Be Vietnam Pro)"]
-        JS["Vanilla JS Modules (App, Products, Cart, Orders, Admin)"]
-        API_CLIENT["js/api.js (Fetch API Client)"]
+        JS["Vanilla JS Modules (App, Products, Cart, Orders, Admin, Chatbot)"]
+        API_CLIENT["frontend/js/api.js (Fetch API Client)"]
         UI --> JS --> API_CLIENT
     end
 
-    subgraph Backend["Server-Side (Node.js & Express)"]
-        SERVER["Express App (Port 5000 / 3000)"]
-        ROUTERS["Routers (/api/auth, /api/products, /api/orders, /api/payments, /api/admin)"]
+    subgraph Backend["Server-Side (backend/ - Node.js & Express)"]
+        SERVER["Express App (Port 5000 mặc định / 3000 tùy .env)"]
+        ROUTERS["Routers (/api/auth, /api/products, /api/orders, /api/payments, /api/admin, /api/chat)"]
         MIDDLEWARE["Middlewares (Auth JWT, Roles, RateLimiter, Helmet, CORS, ErrorHandler)"]
         CONTROLLER["Controllers (Business Logic & Transactions)"]
         VNPAY["VNPAY Service (HMAC-SHA512 Engine)"]
@@ -33,9 +33,10 @@ flowchart TD
 
     subgraph Database["Relational Database (MySQL / MariaDB)"]
         POOL["mysql2 Connection Pool"]
-        TABLES[("8 Bảng quan hệ:
-        users, roles, categories, products,
-        orders, order_items, payments, inventory_transactions")]
+        TABLES[("10 Bảng quan hệ:
+        roles, users, categories, products,
+        orders, order_items, payments, inventory_transactions,
+        password_resets, password_reset_tokens")]
         
         CONTROLLER <==>|Parameterized SQL & Transactions| POOL <==> TABLES
     end
@@ -45,12 +46,14 @@ flowchart TD
 
 ## 2. SƠ ĐỒ THỰC THỂ QUAN HỆ CƠ SỞ DỮ LIỆU (DATABASE ERD)
 
-Hệ thống được thiết kế theo chuẩn cơ sở dữ liệu quan hệ (3NF) với 8 bảng chính:
+Hệ thống được thiết kế theo chuẩn cơ sở dữ liệu quan hệ (3NF) với 10 bảng chính:
 
 ```mermaid
 erDiagram
     roles ||--o{ users : "has"
     users ||--o{ orders : "places"
+    users ||--o{ password_resets : "recovers_via_otp"
+    users ||--o{ password_reset_tokens : "recovers_via_link"
     categories ||--o{ products : "classifies"
     orders ||--|{ order_items : "contains"
     products ||--o{ order_items : "included_in"
@@ -155,10 +158,29 @@ erDiagram
         int id PK
         int product_id FK
         int order_id FK
-        string type "INITIAL_SEED | SALE_DEDUCT | CANCEL_RESTOCK | ADMIN_ADJUST"
+        string type "INITIAL_STOCK | SALE_DEDUCT | CANCEL_RESTOCK | ADMIN_ADJUST"
         int quantity
         int balance_after
         string note
+        datetime created_at
+    }
+
+    password_resets {
+        int id PK
+        int user_id FK
+        string otp_hash
+        datetime expires_at
+        int attempts
+        datetime used_at
+        datetime created_at
+    }
+
+    password_reset_tokens {
+        int id PK
+        int user_id FK
+        string token_hash UK "SHA-256"
+        datetime expires_at
+        datetime used_at
         datetime created_at
     }
 ```
@@ -181,6 +203,13 @@ erDiagram
   - `cors`: Cấu hình nguồn gốc truy cập nghiêm ngặt.
 - **Thanh toán trực tuyến:**
   - `crypto`: Mã hóa chuẩn **HMAC-SHA512** sinh URL thanh toán và xác minh chữ ký VNPAY Sandbox.
+- **Email & Khôi phục mật khẩu:**
+  - `nodemailer`: Gửi email đặt lại mật khẩu theo 2 luồng (liên kết dùng 1 lần hash `SHA-256` và mã OTP 6 số); tự động fallback in ra console ở môi trường dev khi chưa cấu hình SMTP.
+- **Báo cáo & Biểu đồ:**
+  - `exceljs`: Xuất báo cáo doanh thu chi tiết định dạng Excel (`.xlsx`).
+  - `Chart.js`: Vẽ biểu đồ thống kê doanh thu theo ngày / tháng / năm trong trang quản trị.
+- **AI Chatbot tư vấn:**
+  - Tích hợp trợ lý tư vấn cấu hình & gợi ý sản phẩm tiếng Việt (NLU nhận diện ngân sách, danh mục, hãng, câu hỏi giá/tồn kho ngay trên danh mục DB thực tế; hỗ trợ mở rộng kết nối Gemini API tùy chọn).
 
 ### Frontend
 - **HTML5:** Semantic HTML (`header`, `main`, `nav`, `section`, `article`, `footer`).
@@ -210,15 +239,22 @@ Hệ thống đã nạp sẵn dữ liệu mẫu trong migration & seed:
 - Đã cài đặt **Node.js** (v18 trở lên). Kiểm tra bằng lệnh: `node -v`
 - Đã cài đặt **MySQL** hoặc **XAMPP / MariaDB** (đang chạy cổng 3306).
 
-### 5.2. Cấu hình biến môi trường
-1. Sao chép file `.env.example` thành `.env`:
-   ```bash
-   cp .env.example .env
+### 5.2. Cài đặt thư viện & Cấu hình biến môi trường
+1. Cài đặt dependencies cho backend (chỉ cần chạy lần đầu hoặc khi cập nhật `package.json`):
+   ```powershell
+   npm.cmd --prefix backend install
    ```
-2. Chỉnh sửa thông số kết nối Database trong file `.env` nếu cần:
+   *(Trên macOS/Linux hoặc PowerShell đã mở ExecutionPolicy có thể dùng `npm --prefix backend install`)*
+2. Sao chép file `backend/.env.example` thành `backend/.env`:
+   ```powershell
+   Copy-Item backend\.env.example backend\.env
+   ```
+   *(Hoặc trên macOS/Linux/Git Bash: `cp backend/.env.example backend/.env`)*
+3. Chỉnh sửa thông số kết nối Database trong file `backend/.env` nếu cần:
    ```env
    PORT=5000
    NODE_ENV=development
+   APP_URL=http://localhost:5000
 
    # Database MySQL
    DB_HOST=127.0.0.1
@@ -239,11 +275,11 @@ Hệ thống đã nạp sẵn dữ liệu mẫu trong migration & seed:
    ```
 
 ### 5.3. Khởi tạo Cơ sở dữ liệu (Migration & Seed)
-Chạy lệnh khởi tạo schema 8 bảng và nạp 16 sản phẩm, người dùng mẫu, đơn hàng kiểm thử:
+Chạy lệnh khởi tạo schema **10 bảng** và nạp **111 sản phẩm mẫu** (kèm 111 ảnh sản phẩm tại `frontend/assets/images/products/`), người dùng mẫu và đơn hàng kiểm thử:
 ```bash
 npm run db:init
 ```
-*(Hoặc chạy lần lượt: `npm run db:migrate` rồi `npm run db:seed`)*
+*(Hoặc chạy lần lượt: `npm run migrate` rồi `npm run seed`)*
 
 > [!TIP]
 > **Dành cho Windows PowerShell:** Nếu bạn gặp thông báo lỗi: `File ... npm.ps1 cannot be loaded because running scripts is disabled on this system`, hãy dùng một trong 2 cách sau:
@@ -254,21 +290,21 @@ npm run db:init
 >    ```
 
 ### 5.4. Chạy ứng dụng
-Khởi động máy chủ backend và web server:
+Khởi động máy chủ backend (đồng thời tự phục vụ luôn toàn bộ thư mục `frontend/`):
 ```bash
 npm start
 ```
-*(Trên PowerShell nếu bị chặn script, dùng: `npm.cmd start` hoặc `node server/server.js`)*
+*(Trên PowerShell nếu bị chặn script, dùng: `npm.cmd start` hoặc `node backend/server/server.js`)*
 
-Truy cập ứng dụng tại trình duyệt: **`http://localhost:3000`**
+Truy cập ứng dụng tại trình duyệt theo giá trị `PORT` trong `backend/.env`: **`http://localhost:<PORT>`** (mặc định **`http://localhost:5000`** theo `backend/.env.example`, hoặc **`http://localhost:3000`** nếu cấu hình `PORT=3000`).
 
 ### 5.5. Chạy bằng Docker Compose (Tùy chọn)
 Nếu máy bạn đã cài sẵn Docker Desktop:
 ```bash
 docker-compose up -d --build
 ```
-Hệ thống sẽ tự khởi tạo MySQL container và Node.js container cùng lúc, sau đó mở tại **`http://localhost:3000`**. Các giá trị mặc định trong Compose chỉ dùng cho phát triển cục bộ; hãy thay chúng trước khi triển khai.
-----
+Hệ thống sẽ tự khởi tạo MySQL container (`techgear_mysql`) và Node.js container (`techgear_app`), ánh xạ cổng `5000:3000`. Sau khi container sẵn sàng, mở trình duyệt tại **`http://localhost:5000`**. Các giá trị mặc định trong Compose chỉ dùng cho phát triển cục bộ; hãy thay chúng trước khi triển khai.
+
 ---
 
 ### 5.6. Khôi phục dữ liệu cũ trong trình duyệt
@@ -277,22 +313,22 @@ Các bản trước có thể còn dữ liệu trong `webbanmt_users_cache`, `we
 
 Tệp chỉ chứa hồ sơ và đơn hàng cần đối chiếu; mật khẩu, JWT và guest lookup token không được xuất. Tại cùng trình duyệt/origin, nút **Đồng bộ lên máy chủ** nhập các hồ sơ/đơn cũ. Hồ sơ trùng email và đơn trùng mã được bỏ qua; tài khoản mới nhập sẽ khóa để Admin đặt mật khẩu; đơn lịch sử không trừ tồn kho. Bản cục bộ được giữ nguyên sau khi đồng bộ để có thể tải lại bản sao hoặc thử lại an toàn.
 
-Nếu Codex không thấy profile trình duyệt, điều đó không chứng minh dữ liệu đã mất. Hãy tự mở đúng profile/origin và tải JSON trước khi xóa dữ liệu website hoặc chuyển browser profile.
+Hãy mở đúng trình duyệt, profile và origin trước khi xóa dữ liệu trang web hoặc chuyển browser profile để đảm bảo sao lưu JSON an toàn.
 
 ## 6. BỘ KIỂM THỬ TỰ ĐỘNG
 
-Dự án dùng Node.js Native Test Runner. Bộ test tích hợp ghi dữ liệu và chỉ được chạy với một MySQL database riêng có tên chứa `test`, `testing` hoặc `verify`; `tests/testHelper.js` từ chối khởi động nếu `DB_NAME` không thỏa điều kiện này. Không chạy kiểm thử ghi dữ liệu trên database chính.
+Dự án dùng Node.js Native Test Runner. Bộ test tích hợp ghi dữ liệu và chỉ được chạy với một MySQL database riêng có tên chứa `test`, `testing` hoặc `verify`; `backend/tests/testHelper.js` từ chối khởi động nếu `DB_NAME` không thỏa điều kiện này. Không chạy kiểm thử ghi dữ liệu trên database chính.
 
 Ví dụ trên PowerShell (tạo database riêng trước khi chạy migration/seed; không xóa database test cũ):
 
 ```powershell
-$env:DB_NAME = 'webbanmt_codex_verify_YYYYMMDD'
+$env:DB_NAME = 'webbanmt_test_verify'
 npm.cmd run migrate
 npm.cmd run seed
 npm.cmd test
 ```
 
-Các test bao gồm đăng ký/đăng nhập/hồ sơ và khóa tài khoản; API/Admin accounts và orders; đơn đăng nhập/guest, giá, kho, rollback transaction và guest lookup; sandbox/VNPAY authorization và thanh toán; lỗi API/database; dữ liệu local-only, export/import idempotent, không chuyển mật khẩu rõ hoặc trừ kho lịch sử; và xử lý an toàn nội dung động trong giao diện. Kết quả số lượng test ghi trong báo cáo công việc tương ứng với lần chạy thực tế, không phải số cố định trong README.
+Các test bao gồm: đăng ký/đăng nhập/hồ sơ và khóa tài khoản; **quên mật khẩu (liên kết email & OTP 6 số)**; API/Admin accounts và orders; đơn đăng nhập/guest, giá, kho, rollback transaction và guest lookup; sandbox/VNPAY authorization và thanh toán; **AI Chatbot tư vấn sản phẩm**; **giảm giá hàng loạt (`bulk-discount`)**; **thống kê doanh thu & xuất Excel (`.xlsx`)**; lỗi API/database; dữ liệu local-only, export/import idempotent, không chuyển mật khẩu rõ hoặc trừ kho lịch sử; và xử lý an toàn nội dung động trong giao diện. Kết quả số lượng test ghi trong báo cáo công việc tương ứng với lần chạy thực tế, không phải số cố định trong README.
 
 ---
 
@@ -328,8 +364,14 @@ Nếu khách mua hàng không đăng nhập, hệ thống tự động sinh mộ
 
 | Phương thức | Đường dẫn API | Phân quyền | Mô tả chức năng |
 | :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Công khai | Kiểm tra trạng thái server & kết nối MySQL |
 | `POST` | `/api/auth/register` | Công khai | Đăng ký tài khoản thành viên mới |
 | `POST` | `/api/auth/login` | Công khai | Đăng nhập hệ thống, cấp cookie JWT |
+| `POST` | `/api/auth/password-reset/request` | Công khai | Yêu cầu gửi liên kết đặt lại mật khẩu qua email |
+| `POST` | `/api/auth/password-reset/verify` | Công khai | Kiểm tra tính hợp lệ của liên kết đặt lại mật khẩu |
+| `POST` | `/api/auth/password-reset/confirm` | Công khai | Đặt lại mật khẩu mới bằng token dùng 1 lần |
+| `POST` | `/api/auth/forgot-password` | Công khai | Yêu cầu gửi mã OTP 6 số đặt lại mật khẩu qua email |
+| `POST` | `/api/auth/reset-password` | Công khai | Đặt lại mật khẩu mới bằng mã OTP 6 số |
 | `POST` | `/api/auth/logout` | Đã đăng nhập | Đăng xuất, hủy cookie phiên |
 | `GET` | `/api/auth/me` | Đã đăng nhập | Lấy thông tin tài khoản hiện tại |
 | `PUT` | `/api/auth/profile` | Đã đăng nhập | Cập nhật họ tên, điện thoại, địa chỉ |
@@ -337,6 +379,8 @@ Nếu khách mua hàng không đăng nhập, hệ thống tự động sinh mộ
 | `GET` | `/api/products` | Công khai | Lấy danh sách sản phẩm (tìm kiếm, lọc, phân trang) |
 | `GET` | `/api/products/categories`| Công khai | Lấy danh mục sản phẩm |
 | `GET` | `/api/products/:id` | Công khai | Lấy thông tin chi tiết một sản phẩm |
+| `POST` | `/api/products/:id/check-stock` | Công khai | Kiểm tra tồn kho khả dụng theo số lượng |
+| `POST` | `/api/chat` | Công khai | Chatbot AI tư vấn cấu hình & gợi ý sản phẩm |
 | `POST` | `/api/orders` | Công khai / User | Tạo đơn hàng mới & trừ tồn kho tức thì |
 | `GET` | `/api/orders` | Đã đăng nhập | Lấy lịch sử đơn hàng của chính tài khoản đó |
 | `GET` | `/api/orders/:id` | Chủ đơn / Admin / Token | Xem chi tiết đơn hàng (có kiểm tra quyền) |
@@ -348,14 +392,22 @@ Nếu khách mua hàng không đăng nhập, hệ thống tự động sinh mộ
 | `GET` | `/api/admin/metrics` | Admin | Lấy chỉ số tổng quan Dashboard |
 | `GET` | `/api/admin/products` | Admin | Lấy danh sách sản phẩm quản trị |
 | `POST` | `/api/admin/products` | Admin | Thêm sản phẩm mới vào hệ thống |
+| `PUT` | `/api/admin/products/bulk-discount` | Admin | Áp dụng / xóa giảm giá hàng loạt |
 | `PUT` | `/api/admin/products/:id` | Admin | Cập nhật sản phẩm |
 | `DELETE` | `/api/admin/products/:id` | Admin | Xóa sản phẩm |
 | `GET` | `/api/admin/orders` | Admin | Lấy toàn bộ đơn hàng hệ thống |
 | `PUT` | `/api/admin/orders/:id/status`| Admin | Cập nhật trạng thái xử lý đơn hàng |
+| `POST` | `/api/admin/orders/import-local` | Admin | Đồng bộ dữ liệu đơn hàng lịch sử cục bộ |
 | `GET` | `/api/admin/users` | Admin | Danh sách người dùng hệ thống |
+| `POST` | `/api/admin/users` | Admin | Thêm tài khoản người dùng mới |
+| `POST` | `/api/admin/users/import-local` | Admin | Đồng bộ dữ liệu tài khoản lịch sử cục bộ |
+| `PUT` | `/api/admin/users/:id` | Admin | Cập nhật thông tin tài khoản người dùng |
+| `DELETE` | `/api/admin/users/:id` | Admin | Xóa tài khoản người dùng |
 | `PUT` | `/api/admin/users/:id/toggle-lock` | Admin | Khóa hoặc Mở khóa tài khoản |
 | `GET` | `/api/admin/reports` | Admin | Dữ liệu báo cáo tài chính & doanh số |
 | `GET` | `/api/admin/reports/csv` | Admin | Xuất file báo cáo đơn hàng định dạng CSV |
+| `GET` | `/api/admin/statistics/revenue` | Admin | Thống kê doanh thu theo ngày / tháng / năm |
+| `GET` | `/api/admin/statistics/revenue/export` | Admin | Xuất báo cáo doanh thu định dạng Excel (`.xlsx`) |
 
 ---
 
@@ -364,24 +416,3 @@ Nếu khách mua hàng không đăng nhập, hệ thống tự động sinh mộ
 - **Dự án:** TechGear - Website Thương mại điện tử Bán lẻ Máy tính & Công nghệ
 - **Học phần:** Bài tập lớn / Đồ án Lập trình Web Full-Stack
 - **Bản quyền:** © 2026 Nhóm sinh viên Công nghệ Thông tin. Mọi quyền được bảo lưu.
-
-
-
-
------CÁC BƯỚC CHẠY CŨ------------
-*-*-*-các bước chạy
-cd "F:\btl (2)\btl" --- tùy theo nơi đẻ file của máy 
-node -v = v26.13.0
-npm.cmd -v = 11.20.0
-netstat -ano | findstr :3000
---Khởi tạo database
- & "C:\Program Files\nodejs\npm.cmd" run db:init
---chạy chương trình
- & "C:\Program Files\nodejs\npm.cmd" run dev
-taskkill /PID 14104 /F
-
-
-
-
--------NEWWWWW--------
- ,,,   npm start  ,,,, chỉ vậy thôi "Nhớ bật SQL trước ooke"
